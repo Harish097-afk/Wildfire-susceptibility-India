@@ -21,7 +21,7 @@ Security updates, dependency patches, and cryptographic model checksums are main
 - **Keras `safe_mode=True`:** All Keras v3 `.keras` meta-learners (`baseline_dnn_meta.keras`, `prod_dnn_meta.keras`) are loaded strictly with `tf.keras.models.load_model(..., safe_mode=True)` to disallow arbitrary `Lambda` layer deserialization.
 
 ### 3. Dependency & Frontend Hardening
-- **Pinned Minimum Security Floors:** `requirements.txt` enforces CVE-patched version floors across the ML, geospatial, and HTTP stack (`tensorflow>=2.18.0`, `keras>=3.8.0`, `scikit-learn>=1.6.1`, `shapely>=2.0.6`, `urllib3>=2.2.3`, `requests>=2.32.3`, `pillow>=10.4.0`, `jinja2>=3.1.5`, `tornado>=6.4.2`, `protobuf>=5.28.3`).
+- **Pinned Minimum Security Floors:** `requirements.txt` enforces CVE-patched version floors across the ML, geospatial, and HTTP stack (`tensorflow>=2.18.0`, `keras>=3.8.0`, `scikit-learn>=1.6.1`, `shapely>=2.0.6`, `urllib3>=2.6.0`, `requests>=2.32.4`, `pillow>=12.0.0`, `jinja2>=3.1.6`, `tornado>=6.5.0`, `protobuf>=5.29.5`).
 - **Automated Scanning:** GitHub Actions (`.github/workflows/ci-security.yml`) and Dependabot (`.github/dependabot.yml`) continuously audit dependencies, notebook syntax, secret exposure, and model SHA-256 checksums.
 
 ## Reporting a Vulnerability

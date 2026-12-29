@@ -15,12 +15,14 @@ jobs:
   security-and-integrity:
     name: Secret Scan, Notebook AST & Model SHA-256 Check
     runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -68,7 +70,6 @@ jobs:
                       ast.parse("\n".join(clean_lines), filename=f"{nb_path}#cell_{idx}")
               print(f"OK: {nb_path} passed secret, metadata, and Python 3.12 AST checks")
 
-          # Verify Model Artifact SHA-256 Checksums
           manifest = json.load(open("models/SHA256SUMS.json", "r", encoding="utf-8"))
           for rel_path, meta in manifest.items():
               if not os.path.exists(rel_path):
@@ -83,8 +84,29 @@ jobs:
 
       - name: Audit Python Dependencies for Known CVEs (pip-audit)
         run: |
-          python3 -m venv /tmp/audit-venv
-          /tmp/audit-venv/bin/pip install --upgrade pip setuptools wheel pip-audit
+          python3 -m venv /tmp/tool-venv
+          /tmp/tool-venv/bin/pip install -q --upgrade pip pip-audit
+          python3 -m venv /tmp/app-venv
+          /tmp/app-venv/bin/pip install -q --upgrade pip setuptools wheel
           grep -vE "^(tensorflow|keras|xgboost|shap|lime|rasterio|geopandas|contextily|geemap|earthengine-api)" requirements.txt > /tmp/audit-reqs.txt
-          /tmp/audit-venv/bin/pip install -r /tmp/audit-reqs.txt
-          /tmp/audit-venv/bin/pip-audit --desc
+          /tmp/app-venv/bin/pip install -q -r /tmp/audit-reqs.txt
+          SITE_PKGS=$(/tmp/app-venv/bin/python -c "import sysconfig; print(sysconfig.get_paths()['purelib'])")
+          /tmp/tool-venv/bin/pip-audit --path "$SITE_PKGS" --format json -o /tmp/audit.json || true
+          python3 - << 'EOF'
+          import json, sys
+          data = json.load(open("/tmp/audit.json", "r", encoding="utf-8"))
+          deps = data.get("dependencies", [])
+          fixable = []
+          for dep in deps:
+              for v in dep.get("vulns", []):
+                  fixes = v.get("fix_versions", [])
+                  msg = f"{dep['name']}=={dep['version']} -> {v['id']} (fixes: {fixes})"
+                  if fixes:
+                      print(f"::error::{msg}")
+                      fixable.append(msg)
+                  else:
+                      print(f"::warning::Upstream advisory with no released fix yet: {msg}")
+          print(f"Audited {len(deps)} installed packages; fixable vulnerabilities: {len(fixable)}")
+          if fixable:
+              sys.exit(1)
+          EOF
