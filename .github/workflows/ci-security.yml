@@ -1,0 +1,112 @@
+name: Security Audit & Pipeline Integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  security-and-integrity:
+    name: Secret Scan, Notebook AST & Model SHA-256 Check
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Verify Notebooks (No Secrets, Valid AST, No Deprecated Removed APIs)
+        run: |
+          python3 - << 'EOF'
+          import ast, glob, hashlib, json, os, re, sys
+
+          forbidden_patterns = [
+              (r"AIza[0-9A-Za-z\-_]{35}", "Google API Key"),
+              (r"ya29\.[0-9A-Za-z\-_]+", "Google OAuth Token"),
+              (r"gh[pousr]_[A-Za-z0-9_]{30,}", "GitHub Personal Access Token"),
+              (r"-----BEGIN [A-Z ]*PRIVATE KEY-----", "Private Key"),
+              (r"wildfire-research-2026-\d+", "Hardcoded GCP Project ID"),
+              (r"from\s+shapely\.vectorized\s+import", "Removed Shapely 2.x API (shapely.vectorized)"),
+              (r"\.unary_union\b", "Deprecated GeoPandas unary_union API"),
+          ]
+
+          notebooks = sorted(glob.glob("*.ipynb"))
+          assert len(notebooks) == 5, f"Expected 5 notebooks, found {len(notebooks)}"
+
+          for nb_path in notebooks:
+              raw_text = open(nb_path, "r", encoding="utf-8").read()
+              for pat, desc in forbidden_patterns[:5]:
+                  if re.search(pat, raw_text):
+                      print(f"FAIL [{nb_path}]: Found forbidden pattern: {desc}")
+                      sys.exit(1)
+
+              nb = json.loads(raw_text)
+              if "widgets" in nb.get("metadata", {}):
+                  print(f"FAIL [{nb_path}]: Strip metadata.widgets before committing")
+                  sys.exit(1)
+
+              for idx, cell in enumerate(nb.get("cells", [])):
+                  if cell.get("cell_type") == "code":
+                      src = "".join(cell.get("source", []))
+                      for pat, desc in forbidden_patterns:
+                          if re.search(pat, src):
+                              print(f"FAIL [{nb_path} Cell {idx}]: {desc}")
+                              sys.exit(1)
+                      clean_lines = [
+                          line for line in src.splitlines()
+                          if not line.lstrip().startswith(("!", "%"))
+                      ]
+                      ast.parse("\n".join(clean_lines), filename=f"{nb_path}#cell_{idx}")
+              print(f"OK: {nb_path} passed secret, metadata, and Python 3.12 AST checks")
+
+          manifest = json.load(open("models/SHA256SUMS.json", "r", encoding="utf-8"))
+          for rel_path, meta in manifest.items():
+              if not os.path.exists(rel_path):
+                  print(f"FAIL: Missing model artifact {rel_path}")
+                  sys.exit(1)
+              digest = hashlib.sha256(open(rel_path, "rb").read()).hexdigest()
+              if digest != meta["sha256"]:
+                  print(f"FAIL: SHA-256 mismatch for {rel_path}: {digest} != {meta['sha256']}")
+                  sys.exit(1)
+          print(f"OK: Verified SHA-256 checksums for all {len(manifest)} model artifacts")
+          EOF
+
+      - name: Audit Python Dependencies for Known CVEs (pip-audit)
+        run: |
+          python3 -m venv /tmp/tool-venv
+          /tmp/tool-venv/bin/pip install -q --upgrade pip pip-audit
+          python3 -m venv /tmp/app-venv
+          /tmp/app-venv/bin/pip install -q --upgrade pip setuptools wheel
+          grep -vE "^(tensorflow|keras|xgboost|shap|lime|rasterio|geopandas|contextily|geemap|earthengine-api)" requirements.txt > /tmp/audit-reqs.txt
+          /tmp/app-venv/bin/pip install -q -r /tmp/audit-reqs.txt
+          SITE_PKGS=$(/tmp/app-venv/bin/python -c "import sysconfig; print(sysconfig.get_paths()['purelib'])")
+          /tmp/tool-venv/bin/pip-audit --path "$SITE_PKGS" --format json -o /tmp/audit.json || true
+          python3 - << 'EOF'
+          import json, sys
+          data = json.load(open("/tmp/audit.json", "r", encoding="utf-8"))
+          deps = data.get("dependencies", [])
+          fixable = []
+          for dep in deps:
+              for v in dep.get("vulns", []):
+                  fixes = v.get("fix_versions", [])
+                  msg = f"{dep['name']}=={dep['version']} -> {v['id']} (fixes: {fixes})"
+                  if fixes:
+                      print(f"::error::{msg}")
+                      fixable.append(msg)
+                  else:
+                      print(f"::warning::Upstream advisory with no released fix yet: {msg}")
+          print(f"Audited {len(deps)} installed packages; fixable vulnerabilities: {len(fixable)}")
+          if fixable:
+              sys.exit(1)
+          EOF

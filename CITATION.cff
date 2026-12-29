@@ -1,0 +1,92 @@
+cff-version: 1.2.0
+title: "Wildfire Susceptibility & 3-Tier Operational Early-Warning Pipeline for Nainital District, Western Himalaya"
+message: "If you use this software, dataset, or pipeline in academic research, please cite this repository along with the foundational studies listed below."
+type: software
+authors:
+  - alias: "Harish097-afk"
+    name: "Harish"
+repository-code: "https://github.com/Harish097-afk/Wildfire-susceptibility-India"
+url: "https://github.com/Harish097-afk/Wildfire-susceptibility-India"
+keywords:
+  - wildfire-susceptibility
+  - western-himalaya
+  - nainital
+  - forest-typology
+  - forty-v1
+  - google-earth-engine
+  - sentinel-2
+  - explainable-ai
+  - shap
+  - lime
+  - deep-neural-network-stacking
+  - early-warning-system
+references:
+  - type: article
+    title: "Exploring forest fire susceptibility and management strategies in Western Himalaya: Integrating ensemble machine learning and explainable AI for accurate prediction and comprehensive analysis"
+    authors:
+      - family-names: "Hang"
+        given-names: "Hoang Thi"
+      - family-names: "Mallick"
+        given-names: "Javed"
+      - family-names: "Alqadhi"
+        given-names: "Saeed"
+      - family-names: "Bindajam"
+        given-names: "Ahmed Ali"
+      - family-names: "Abdo"
+        given-names: "Hazem Ghassan"
+    journal: "Environmental Technology & Innovation"
+    volume: 35
+    start: 103655
+    year: 2024
+    doi: "10.1016/j.eti.2024.103655"
+    url: "https://doi.org/10.1016/j.eti.2024.103655"
+  - type: article
+    title: "Global forest typology at 10-meter resolution for forest and land-use monitoring"
+    authors:
+      - family-names: "Neumann"
+        given-names: "Maxim"
+      - family-names: "Raichuk"
+        given-names: "Anton"
+      - family-names: "Potapov"
+        given-names: "Peter"
+      - family-names: "Lesiv"
+        given-names: "Myroslava"
+      - family-names: "Overlan"
+        given-names: "Matthew"
+      - family-names: "Rey"
+        given-names: "Maximilien"
+      - family-names: "Rajakumar"
+        given-names: "Rishi"
+      - family-names: "Conserva"
+        given-names: "Marco"
+      - family-names: "Stanimirova"
+        given-names: "Radost"
+      - family-names: "Sims"
+        given-names: "Michelle J."
+      - family-names: "Carter"
+        given-names: "Sarah"
+      - family-names: "Goldman"
+        given-names: "Elizabeth"
+      - family-names: "Jiang"
+        given-names: "Yuchang"
+      - family-names: "Scheibenreif"
+        given-names: "Linus"
+      - family-names: "Georgieva"
+        given-names: "Ivelina"
+      - family-names: "Shchepashchenko"
+        given-names: "Maria"
+      - family-names: "Fritz"
+        given-names: "Steffen"
+      - family-names: "Clinton"
+        given-names: "Nicholas"
+      - family-names: "Stanton"
+        given-names: "Charlotte"
+      - family-names: "Morris"
+        given-names: "Dan"
+    journal: "Scientific Data"
+    volume: 13
+    issue: 1
+    start: 1434
+    year: 2026
+    doi: "10.1038/s41597-026-08299-5"
+    url: "https://doi.org/10.1038/s41597-026-08299-5"
