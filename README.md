@@ -6,6 +6,7 @@
 [![Baseline Paper DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.eti.2024.103655-007EC6)](https://doi.org/10.1016/j.eti.2024.103655)
 [![ForTy v1 Dataset DOI](https://img.shields.io/badge/DOI-10.1038%2Fs41597--026--08299--5-2EA44F)](https://doi.org/10.1038/s41597-026-08299-5)
 [![Security Policy](https://img.shields.io/badge/Security-SHA256%20Verified%20%26%20Hardened-success)](SECURITY.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > **Project Description:**  
 > An end-to-end, leak-free geospatial machine learning, Explainable AI (**SHAP + LIME**), and **3-Tier Operational Wildfire Early-Warning Pipeline** for **Nainital District, Uttarakhand (Western Himalaya, India)**. This project extends the Western Himalayan ensemble susceptibility framework of [**Hang et al. (2024)**](https://doi.org/10.1016/j.eti.2024.103655) (*Environmental Technology & Innovation*) by integrating the 10-meter global **Forest Typology (`ForTy v1`)** satellite embedding dataset introduced by [**Neumann et al. (2026)**](https://doi.org/10.1038/s41597-026-08299-5) (*Scientific Data*), Sentinel-2 pre-monsoon canopy moisture/greenness indices (`NDVI`, `NDMI`), spatial block cross-validation, out-of-time 2024–2026 NASA FIRMS validation, zero-shot cross-district transfer to Almora District, and optimal ridge watchtower siting.
@@ -27,6 +28,7 @@
 7. [Repository Structure](#7-repository-structure)
 8. [Installation, Security & Reproducible Execution](#8-installation-security--reproducible-execution)
 9. [Citations & BibTeX](#9-citations--bibtex)
+10. [License](#10-license)
 
 ---
 
@@ -236,6 +238,7 @@ Wildfire-susceptibility-India/
 │   ├── dependabot.yml                       # Automated weekly pip & GitHub Actions security updates
 │   └── workflows/ci-security.yml            # Secret scan, Python 3.12 notebook AST check, SHA-256 & pip-audit CI pipeline
 ├── CITATION.cff                             # GitHub citation metadata referencing Hang et al. (2024) & Neumann et al. (2026)
+├── LICENSE                                  # MIT License
 ├── SECURITY.md                              # Credential hygiene & safe model deserialization policy
 ├── .env.example                             # Environment template for GEE_PROJECT & WILDFIRE_PROJECT_DIR
 └── requirements.txt                         # Complete dependency list with CVE-patched minimum version floors
@@ -317,6 +320,14 @@ If you build upon this pipeline, code, or analysis, please cite this repository 
   title   = {Wildfire Susceptibility \& 3-Tier Operational Early-Warning Pipeline for Nainital District, Western Himalaya},
   author  = {Harish},
   year    = {2026},
+  license = {MIT},
   url     = {https://github.com/Harish097-afk/Wildfire-susceptibility-India}
 }
 ```
+
+---
+
+## 10. License
+
+This project is licensed under the **MIT License** — see the [`LICENSE`](LICENSE) file for full terms.
+
