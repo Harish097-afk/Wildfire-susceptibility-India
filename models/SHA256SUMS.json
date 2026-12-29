@@ -1,0 +1,62 @@
+{
+  "models/phase2_baseline/base_AdaBoost.joblib": {
+    "sha256": "f0d0bdd396ff580e056f368fd69085d1f32037cfccaaf87bdd8a474492d4480b",
+    "size_bytes": 129444
+  },
+  "models/phase2_baseline/base_GBM.joblib": {
+    "sha256": "fcab330c9691349d6fa83118bd8f4fbf09e41731440772300e4ef388fbdec9a0",
+    "size_bytes": 1003190
+  },
+  "models/phase2_baseline/base_RandomForest.joblib": {
+    "sha256": "b054eba1feac255ee6bdeb9a6318c8d33cc7d26345f4fd49cfc3c4034ba25895",
+    "size_bytes": 7678889
+  },
+  "models/phase2_baseline/base_XGBoost.joblib": {
+    "sha256": "a811a78dc9b975d585604f916fe7bd3960bd1e75ef83c3b6885b75c8e9dc84df",
+    "size_bytes": 717456
+  },
+  "models/phase2_baseline/baseline_dnn_meta.keras": {
+    "sha256": "bc7a0a3d43ead6d942c0846325b06f9dc51d7ab0a725520b639ae551a6e5657d",
+    "size_bytes": 45413
+  },
+  "models/phase2_baseline/baseline_features.joblib": {
+    "sha256": "84f1d373f41dfe3868b5d29d711ee2dae7b348cfb26f4927d494abd69487e031",
+    "size_bytes": 104
+  },
+  "models/phase2_baseline/baseline_scaler.joblib": {
+    "sha256": "46c1638a49ef9b18760fb6e084fd5e1265e5ed303978ded946cdd53bf7b23558",
+    "size_bytes": 1143
+  },
+  "models/phase3_novel/optimal_thresholds.json": {
+    "sha256": "edaab278541db5a7f776919cd019fa6e5b520eac3551f973ee8f2b310a73621a",
+    "size_bytes": 43
+  },
+  "models/phase3_novel/prod_AdaBoost.joblib": {
+    "sha256": "39adfe2396ed06bf0410cf9d90d6819dded8a68941b10ad999a0c7fe167ad605",
+    "size_bytes": 129444
+  },
+  "models/phase3_novel/prod_GBM.joblib": {
+    "sha256": "ca46834f03445c5b8ef45301355f3e68eeed8d07d51cacb657b8d0a79128e123",
+    "size_bytes": 1009094
+  },
+  "models/phase3_novel/prod_RandomForest.joblib": {
+    "sha256": "7e2bac68d70a892cb75234e289eed5b90c0a2d3eb9265c6fb773512feee37c96",
+    "size_bytes": 9855529
+  },
+  "models/phase3_novel/prod_XGBoost.joblib": {
+    "sha256": "0a94cef58fbe5958a3b72273f64b07edee85ca85dabb4275d07c3623b0d8c706",
+    "size_bytes": 778822
+  },
+  "models/phase3_novel/prod_dnn_meta.keras": {
+    "sha256": "f3d57c02aa3ce3008c3f028e5a8481b5cd8a1e7fbfea9646efb1e4bb0e6ba216",
+    "size_bytes": 45141
+  },
+  "models/phase3_novel/prod_features.joblib": {
+    "sha256": "ccbcdae2af9f4dff8ac4d8de88ea3aa48df48391ab69cf598c11ab5d416c020e",
+    "size_bytes": 185
+  },
+  "models/phase3_novel/prod_scaler.joblib": {
+    "sha256": "1eef3ba7b6bf1255348562ed9d74ebd2154611fcb94b9f5c7b3c7228e29ed064",
+    "size_bytes": 1367
+  }
+}

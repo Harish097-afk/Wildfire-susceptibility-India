@@ -1,16 +1,33 @@
 # Python & Jupyter
 __pycache__/
 *.py[cod]
+*$py.class
 .ipynb_checkpoints/
 .venv/
+venv/
 env/
+.pytest_cache/
+.ruff_cache/
 
 # OS & Editor
 .DS_Store
 Thumbs.db
 .vscode/
+.idea/
 
-# Credentials & Large Artifacts (>50 MB)
-*.json
-*.key
+# Credentials, Secrets & Private Keys (NEVER COMMIT)
 .env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*credentials*.json
+*service_account*.json
+*service-account*.json
+client_secret*.json
+*gcp-key*.json
+*firebase-adminsdk*.json
+.config/
+.ee_tokens*
