@@ -1,0 +1,6 @@
+Model,Inputs,5-Fold AUC,5-Fold F1,24–26 Cap (0.50),24–26 Cap (0.59),High+VH Area,Key Parameters
+RandomForest,14 VIF Features,0.9687,0.9100,100.00%,73.91%,50.34%,"trees=300, depth=12, min_split=5"
+XGBoost,14 VIF Features,0.9730,0.9164,82.61%,82.61%,66.04%,"trees=300, depth=6, lr=0.05, sub=0.8"
+GBM,14 VIF Features,0.9670,0.9098,73.91%,65.22%,47.53%,"trees=250, depth=5, lr=0.05, sub=1.0, min_split=2"
+AdaBoost,14 VIF Features,0.7857,0.7509,91.30%,47.83%,0.00%,"trees=200, lr=0.1"
+DNN Stacking,4 OOF Base Probs,0.9736,0.9154,86.96%,82.61%,72.94%,Keras MLP (Dense + Dropout + Sigmoid)

@@ -1,0 +1,17 @@
+numpy
+pandas
+scipy
+scikit-learn
+xgboost
+tensorflow
+shap
+lime
+geopandas
+shapely
+folium
+contextily
+plotly
+matplotlib
+joblib
+tabulate
+earthengine-api

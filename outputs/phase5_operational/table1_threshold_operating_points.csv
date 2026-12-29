@@ -1,0 +1,6 @@
+Operating_Regime,Threshold,Recall_Capture,Missed_Fire_Rate,F1_Score,F2_Score,Unseen_2024_2026_Capture_%,District_Alert_Area_%
+Default Symmetric Cutoff (Hang et al.),0.5,99.93,0.07,0.9932,0.9969,86.96,84.65
+Youden's J Balanced Cutoff,0.59,99.86,0.14,0.9973,0.9981,82.61,73.78
+Max F1-Score Cutoff,0.49,100.0,0.0,0.9929,0.9972,86.96,85.5
+Cost-Sensitive Max F2 Cutoff (2x Recall),0.55,99.93,0.07,0.9969,0.9984,82.61,78.35
+Zero-Miss Operational Target (>=95% Capture),0.89,95.51,4.49,0.9764,0.9635,60.87,42.46

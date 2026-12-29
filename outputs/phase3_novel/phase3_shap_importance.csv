@@ -1,0 +1,15 @@
+Feature,Mean_Abs_SHAP
+Annual_Rainfall,1.4255629
+Elevation,0.8603529
+Temperature,0.5114093
+ET,0.32479382
+NDMI,0.23484209
+Wind_Speed,0.23030567
+DFR_km,0.23028891
+NDVI,0.17661002
+Slope,0.14060876
+Aspect,0.13175005
+ForTy_Primary,0.12277141
+ForTy_NatReg,0.109618515
+ForTy_Plantation,0.07018238
+ForTy_TreeCrop,0.0031021726

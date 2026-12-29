@@ -1,0 +1,13 @@
+Feature_Tier,Model,Strat_Spatial_AUC,Accuracy,F1_Score,Kappa
+Tier_A_Baseline (8),RandomForest,0.5559,0.5353,0.6494,0.0649
+Tier_A_Baseline (8),XGBoost,0.5738,0.5319,0.6422,0.0583
+Tier_A_Baseline (8),GBM,0.5299,0.5494,0.6535,0.0937
+Tier_A_Baseline (8),Fast_Stacking,0.5616,0.5377,0.6518,0.0697
+Tier_B_Baseline+ForTy (12),RandomForest,0.5656,0.5377,0.6497,0.0699
+Tier_B_Baseline+ForTy (12),XGBoost,0.5428,0.5319,0.6401,0.0585
+Tier_B_Baseline+ForTy (12),GBM,0.5329,0.535,0.6463,0.0644
+Tier_B_Baseline+ForTy (12),Fast_Stacking,0.5499,0.5395,0.6522,0.0732
+Tier_C_Full_Hybrid (14),RandomForest,0.5574,0.534,0.6456,0.0624
+Tier_C_Full_Hybrid (14),XGBoost,0.5666,0.5377,0.6432,0.0703
+Tier_C_Full_Hybrid (14),GBM,0.5284,0.5422,0.6473,0.0792
+Tier_C_Full_Hybrid (14),Fast_Stacking,0.5533,0.5439,0.6544,0.0823
