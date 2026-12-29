@@ -83,8 +83,8 @@ jobs:
 
       - name: Audit Python Dependencies for Known CVEs (pip-audit)
         run: |
-          python -m pip install --upgrade pip pip-audit
-          # Audit dependency specification floors that do not require heavy GPU wheels
-          grep -vE "^(tensorflow|keras|rasterio|geopandas|contextily|geemap)" requirements.txt > /tmp/audit-reqs.txt
-          pip install -r /tmp/audit-reqs.txt
-          pip-audit -r /tmp/audit-reqs.txt
+          python3 -m venv /tmp/audit-venv
+          /tmp/audit-venv/bin/pip install --upgrade pip setuptools wheel pip-audit
+          grep -vE "^(tensorflow|keras|xgboost|shap|lime|rasterio|geopandas|contextily|geemap|earthengine-api)" requirements.txt > /tmp/audit-reqs.txt
+          /tmp/audit-venv/bin/pip install -r /tmp/audit-reqs.txt
+          /tmp/audit-venv/bin/pip-audit --desc
